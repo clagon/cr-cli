@@ -1,5 +1,8 @@
-# Claude Code ローカル設定
+# エージェントのローカル設定 (.claude は ./.agents へのシンボリックリンク)
 .claude/settings.local.json
+.agents/settings.local.json
+.agents/settings.local.json.tmp.*
+.agents/scheduled_tasks.lock
 
 # ビルド成果物
 /cr-cli
