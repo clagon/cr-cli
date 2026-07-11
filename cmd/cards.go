@@ -42,11 +42,16 @@ var cardsListCmd = &cobra.Command{
 		header := []string{"ID", "NAME", "RARITY", "ELIXIR", "MAX LEVEL"}
 		var rows [][]string
 		for _, item := range cards.Items {
+			// エリクサーコスト可変カード(ミラー等)は nil のため "-" で表示
+			elixir := "-"
+			if item.ElixirCost != nil {
+				elixir = strconv.Itoa(*item.ElixirCost)
+			}
 			rows = append(rows, []string{
 				strconv.Itoa(item.Id),
 				string(item.Name),
 				string(item.Rarity),
-				strconv.Itoa(item.ElixirCost),
+				elixir,
 				strconv.Itoa(item.MaxLevel),
 			})
 		}

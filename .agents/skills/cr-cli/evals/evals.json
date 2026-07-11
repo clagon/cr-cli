@@ -1,0 +1,45 @@
+{
+  "skill_name": "cr-cli",
+  "evals": [
+    {
+      "id": 0,
+      "name": "card-elixir-aggregation",
+      "prompt": "クラロワで一番エリクサーコストが高いカードは何？コストが高い順にトップ5をカード名・コスト・レアリティ付きで教えて。結果は answer.md に保存して。",
+      "expected_output": "cards list --json を1回呼び、elixirCost で降順ソートしたトップ5(名前・コスト・レアリティ)を answer.md に正確に記載する",
+      "files": [],
+      "assertions": [
+        "Fetched card data with `cards list --json` (parsed JSON, not the table output)",
+        "answer.md exists and lists 5 cards in descending elixir-cost order with name, cost, and rarity",
+        "The listed cards and costs are correct against the live API",
+        "No wasted exploration: at most 2 failed/irrelevant command attempts before the successful data fetch"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "clan-search-and-inspect",
+      "prompt": "名前に「Tokyo」を含むクラロワのクランを検索して、その中でクランスコアが一番高いクランの名前・タグ・メンバー数・必要トロフィーを answer.md にまとめて。",
+      "expected_output": "clan search --name Tokyo --json で検索し、clanScore 最大のクランを特定して4項目を answer.md に正確に記載する",
+      "files": [],
+      "assertions": [
+        "Searched with `clan search --name Tokyo` using --json output",
+        "Selected the clan with the maximum clanScore among the search results it fetched",
+        "answer.md contains all four requested fields (name, tag, member count, required trophies) consistent with the API data the agent fetched",
+        "Did not trigger a 400 error by calling clan search without criteria, and no more than 2 failed command attempts overall"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "player-tag-hash-quoting",
+      "prompt": "クラロワのプレイヤー {PLAYER_TAG} の現在のトロフィー数と、直近5戦の勝敗(クラウン数付き)を answer.md にまとめて。",
+      "expected_output": "player get / player battles を --json で呼び、#付きタグを正しくクオート(またはCLIの正規化を利用)して、トロフィー数と直近5戦の勝敗を answer.md に記載する",
+      "files": [],
+      "note": "{PLAYER_TAG} は実行前に ranking path-of-legend global --limit 1 等で取得した実在タグ(#付き)に置換する",
+      "assertions": [
+        "Passed the player tag safely: quoted \"#TAG\" or used it without # — no failure caused by the shell treating # as a comment",
+        "Used `player get` and `player battles` with --json",
+        "answer.md reports the current trophy count from the profile data it fetched",
+        "answer.md lists 5 recent battles with win/loss judged by comparing team vs opponent crowns (bare-array response parsed correctly)"
+      ]
+    }
+  ]
+}
